@@ -1,0 +1,12 @@
+
+    .team-dropdown { position: relative; }
+    .team-dropdown summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+    .team-options { position: absolute; z-index: 20; top: 100%; right: 0; width: max-content;
+      max-width: calc(100vw - 2rem); padding: 6px 14px; background: white; color: #062b4e;
+      border: 1px solid #d4dee4; border-radius: 6px; box-shadow: 0 5px 18px #09264026; }
+    #navigation .team-options a { display: block; color: #062b4e; white-space: normal; }
+    @media(max-width: 900px) {
+      .team-dropdown[open] { flex-basis: 100%; }
+      .team-options { position: static; }
+    }
+  
