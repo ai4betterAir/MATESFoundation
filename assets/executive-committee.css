@@ -1,0 +1,52 @@
+.directory-title {
+  color: #fff;
+  text-align: left;
+  padding: clamp(28px, 5vw, 64px) 0;
+  border-bottom: 5px solid #dfb357;
+  background: repeating-radial-gradient(circle at 100% 140%, transparent 0 38px, #ffffff0e 39px 41px, transparent 42px 72px), linear-gradient(112deg, #102b46 14%, #174959 64%, #14716a);
+}
+.directory-title h1 { color: white; margin: 12px 0 8px; }
+.directory-title .directory-breadcrumb { justify-content: flex-start; color: #fff; }
+.directory-breadcrumb a { color: inherit; }
+.directory-title .directory-note { color: #d4e8e5; font-style: normal; }
+.directory-section { background: #f9f7f0; padding: clamp(28px, 4vw, 54px) 0; }
+.member-card {
+  --ink: #225b70;
+  --tint: #e2eff4;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 22px 18px;
+  border: 1px solid #dedfd6;
+  border-inline-start: 5px solid var(--ink);
+  box-shadow: 0 4px 14px #132d3b0b;
+}
+.member-photo { flex: none; width: 54px; height: 54px; margin: 0; background: var(--tint); border: 0; }
+.member-photo svg { fill: none; stroke: var(--ink); stroke-width: 5; padding: 8px; box-sizing: border-box; }
+.member-copy h3 { color: var(--ink); }
+.member-copy .pending { color: #51616a; font-style: normal; font-size: 15px; }
+.president-row .member-card {
+  --ink: #f4d195;
+  --tint: #ffffff14;
+  width: min(100%, 450px);
+  border-color: #c79a4d;
+  background: linear-gradient(115deg, #13394a, #145559);
+  padding: 24px;
+}
+.president-row .member-photo { width: 68px; height: 68px; border: 1px solid #d9bc7b; }
+.president-row .member-copy h3 { font-size: 30px; }
+.president-row .pending { color: #ecf3f0; }
+.leadership-row .member-card { --ink: #17645f; --tint: #dceee8; }
+.committee-members [data-member="treasurer"] { --ink: #86571c; --tint: #f7ead3; }
+.committee-members [data-member="organising-secretary"] { --ink: #794d64; --tint: #f3e5eb; }
+@media (max-width: 850px) {
+  .leadership-row { grid-template-columns: 1fr; }
+  .committee-members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .committee-members .member-card { width: auto; }
+}
+@media (max-width: 600px) {
+  .committee-members { grid-template-columns: 1fr; }
+  .leadership-row .member-card, .committee-members .member-card { width: 100%; padding: 16px; }
+  .directory-title h1 { font-size: clamp(36px, 10vw, 48px); }
+}
