@@ -69,3 +69,49 @@ if(progress){
  window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}},{passive:true});
  window.addEventListener('resize',update);update();
 }
+
+const teamLink = nav?.querySelector('a[href$="team.html"]');
+if (teamLink) {
+  const group = document.createElement('details');
+  group.className = 'team-dropdown';
+  const trigger = document.createElement('summary');
+  trigger.textContent = teamLink.textContent.trim();
+  const links = document.createElement('div');
+  links.className = 'team-options';
+  for (const [id, label] of [
+    ['executive-committee', bengali ? 'নির্বাহী কমিটি' : 'Executive Committee'],
+    ['board-of-coordinators', bengali ? 'সমন্বয়ক পর্ষদ' : 'Board Of Coordinators'],
+    ['founders-council', bengali ? 'প্রতিষ্ঠাতা পরিষদ' : "Founder's Council"]
+  ]) {
+    const link = document.createElement('a');
+    link.href = teamLink.href + '#' + id;
+    link.textContent = label;
+    links.append(link);
+  }
+  group.append(trigger, links);
+  teamLink.replaceWith(group);
+  document.addEventListener('click', event => {
+    if (!group.contains(event.target) || links.contains(event.target)) group.open = false;
+  });
+  group.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && group.open) {
+      event.stopPropagation();
+      group.open = false;
+      trigger.focus();
+    }
+  });
+  const style = document.createElement('style');
+  style.textContent = `
+    .team-dropdown { position: relative; }
+    .team-dropdown summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+    .team-options { position: absolute; z-index: 20; top: 100%; right: 0; width: max-content;
+      max-width: calc(100vw - 2rem); padding: 6px 14px; background: white; color: #062b4e;
+      border: 1px solid #d4dee4; border-radius: 6px; box-shadow: 0 5px 18px #09264026; }
+    #navigation .team-options a { display: block; color: #062b4e; white-space: normal; }
+    @media(max-width: 900px) {
+      .team-dropdown[open] { flex-basis: 100%; }
+      .team-options { position: static; }
+    }
+  `;
+  document.head.append(style);
+}
