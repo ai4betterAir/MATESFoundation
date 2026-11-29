@@ -1,52 +1,13 @@
-.directory-title {
-  color: #fff;
-  text-align: left;
-  padding: clamp(28px, 5vw, 64px) 0;
-  border-bottom: 5px solid #dfb357;
-  background: repeating-radial-gradient(circle at 100% 140%, transparent 0 38px, #ffffff0e 39px 41px, transparent 42px 72px), linear-gradient(112deg, #102b46 14%, #174959 64%, #14716a);
-}
-.directory-title h1 { color: white; margin: 12px 0 8px; }
-.directory-title .directory-breadcrumb { justify-content: flex-start; color: #fff; }
-.directory-breadcrumb a { color: inherit; }
-.directory-title .directory-note { color: #d4e8e5; font-style: normal; }
-.directory-section { background: #f9f7f0; padding: clamp(28px, 4vw, 54px) 0; }
-.member-card {
-  --ink: #225b70;
-  --tint: #e2eff4;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  text-align: left;
-  padding: 22px 18px;
-  border: 1px solid #dedfd6;
-  border-inline-start: 5px solid var(--ink);
-  box-shadow: 0 4px 14px #132d3b0b;
-}
-.member-photo { flex: none; width: 54px; height: 54px; margin: 0; background: var(--tint); border: 0; }
-.member-photo svg { fill: none; stroke: var(--ink); stroke-width: 5; padding: 8px; box-sizing: border-box; }
-.member-copy h3 { color: var(--ink); }
-.member-copy .pending { color: #51616a; font-style: normal; font-size: 15px; }
-.president-row .member-card {
-  --ink: #f4d195;
-  --tint: #ffffff14;
-  width: min(100%, 450px);
-  border-color: #c79a4d;
-  background: linear-gradient(115deg, #13394a, #145559);
-  padding: 24px;
-}
-.president-row .member-photo { width: 68px; height: 68px; border: 1px solid #d9bc7b; }
-.president-row .member-copy h3 { font-size: 30px; }
-.president-row .pending { color: #ecf3f0; }
-.leadership-row .member-card { --ink: #17645f; --tint: #dceee8; }
-.committee-members [data-member="treasurer"] { --ink: #86571c; --tint: #f7ead3; }
-.committee-members [data-member="organising-secretary"] { --ink: #794d64; --tint: #f3e5eb; }
-@media (max-width: 850px) {
-  .leadership-row { grid-template-columns: 1fr; }
-  .committee-members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .committee-members .member-card { width: auto; }
-}
-@media (max-width: 600px) {
-  .committee-members { grid-template-columns: 1fr; }
-  .leadership-row .member-card, .committee-members .member-card { width: 100%; padding: 16px; }
-  .directory-title h1 { font-size: clamp(36px, 10vw, 48px); }
-}
+.directory-title { padding: 32px 12px; background: linear-gradient(110deg,#082943,#00625e); color: white; border-bottom: 3px solid #c49339; }
+.directory-title h1 { color: white; }
+.directory-title p { color: #fff2d1; }
+.ec-roster { background: #faf7ef; padding: 28px 0 42px; }
+.ec-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 16px; }
+.ec-card { --accent: #075c59; width: calc((100% - 32px)/3); box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; align-items: center; background: #fffdf8; text-align: center; border: 1px solid var(--accent); border-radius: 14px; }
+.ec-card:nth-child(2) { --accent: #855311; }
+.ec-card:nth-child(3) { --accent: #383569; }
+.ec-row:first-child .ec-card { width: min(100%,440px); border: 2px solid #bb913e; }
+.ec-photo { display: block; margin: 18px auto 8px; width: 88px; height: 88px; border-radius: 100%; border: 1px solid #d4c49f; background-color: #f7f4ed; background-size: cover; background-position: center 32%; }
+.ec-card h2 { font-size: clamp(20px,2.3vw,34px); line-height: 1.3; margin: auto 10px 16px; }
+.ec-card p { align-self: stretch; color: white; background: var(--accent); padding: 8px; margin: 0; font-size: 18px; }
+@media(max-width:650px) { .ec-card { width: 100%; } .ec-row { gap: 12px; } }
