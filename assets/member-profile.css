@@ -6,3 +6,10 @@
 .bio .role {font-weight:700;color:#19665c}.bio p {font-size:18px;line-height:1.7;margin-bottom:1em}
 .bio .intro {font-size:clamp(22px,2.2vw,29px);color:#14594e;border-left:3px solid #b38a42;padding-left:16px;margin:24px 0}.bio h2 {margin:1em 0 .35em}
 @media(max-width:700px){.profile article{display:flex;flex-direction:column}.portrait-space{width:100%;height:190px}}
+
+.foundation-note { margin-top:20px; padding:clamp(20px,3vw,32px); border-radius:18px; background:#124d51; color:#fff; }
+.foundation-note h2 { color:#fff; font-size:clamp(22px,2.4vw,30px); line-height:1.25; margin:0 0 8px; }
+.foundation-note .motto { color:#f4d59b; margin:0 0 14px; font-style:italic; }
+.foundation-note p { line-height:1.65; }
+.foundation-note a { display:inline-block; margin-top:14px; color:#fff; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:700px){.profile-side{display:contents}.foundation-note{order:1;width:100%;box-sizing:border-box;margin:0}}
