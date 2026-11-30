@@ -6,7 +6,7 @@ const copy={
  name:bengali?'নাম':'Name',email:bengali?'ইমেইল':'Email',interest:bengali?'আগ্রহের বিষয়':'Interest',
  unsent:bengali?'ব্রাউজারে তৈরি করা হয়েছে। এই বার্তাটি পাঠানো হয়নি।':'Prepared locally. This message has not been sent.',
  copied:bengali?'কপি করা হয়েছে। বার্তাটি পাঠানো হয়নি।':'Copied. The message has not been sent.',
- manual:bengali?'বার্তাটি নির্বাচন করে আপনার ডিভাইসের কপি করার পদ্ধতি ব্যবহার করুন।':'Select and copy the message using your device’s copy command.'
+ manual:bengali?'স্বয়ংক্রিয়ভাবে কপি করা যায়নি। বার্তাটি সিলেক্ট করে নিজে কপি করে নিন।':'Select and copy the message using your device’s copy command.'
 };
 const toggle=document.querySelector('.menu-toggle');
 const nav=document.querySelector('#navigation');
