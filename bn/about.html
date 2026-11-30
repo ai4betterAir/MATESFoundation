@@ -29,6 +29,21 @@
 .about-main-column .approach-grid article{display:block;padding-right:10px}
 @media(max-width:900px){.about-layout{grid-template-columns:minmax(200px,28%) minmax(0,1fr);gap:20px}.about-main-column .who-grid{grid-template-columns:1fr}.about-main-column .about-photo{grid-column:1;grid-row:2}.about-main-column .organisation-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.about-layout{grid-template-columns:1fr;gap:10px}.about-sidebar .leadership-messages{margin:12px 0}.about-sidebar .leadership-message summary{min-height:0}.about-main-column .approach-grid article{padding:0}}
+</style><style>
+.about-sidebar .leadership-message{border-radius:14px;box-shadow:0 4px 10px #062b4e0b}
+.about-sidebar .leadership-message summary{position:relative;isolation:isolate;display:grid;grid-template-columns:30% minmax(0,1fr) 27px;gap:9px;padding:0 10px 0 0;border-left:0;min-height:124px;overflow:hidden;background:linear-gradient(115deg,#f7fcfc,#dcefed);font-size:clamp(13px,1.25vw,19px);line-height:1.28}
+.about-sidebar .leadership-message:first-child summary{background:linear-gradient(115deg,#fffdf7,#f9efd8)}
+.about-sidebar .leadership-message summary::after{content:'';position:absolute;z-index:-1;width:120%;height:45%;bottom:-28%;right:-30%;border-radius:50%;transform:rotate(-12deg);background:#80c8c533}
+.about-sidebar .leadership-message:first-child summary::after{background:#e1b34c30}
+.leadership-portrait{display:block;width:100%;height:100%;min-height:124px;align-self:stretch;object-fit:cover;object-position:center 25%;border-radius:0 45% 45% 0;border-right:3px solid #d3a243}
+.empty-portrait{background:linear-gradient(150deg,#ccebe8,#edf8f7);border-right-color:#63b8b3}
+.leadership-label{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 0;font-weight:700;overflow-wrap:normal}
+.leadership-label small{font-size:.72em;font-weight:500;font-style:italic;line-height:1.4}
+.leadership-rule{width:75%;height:2px;border-radius:2px;background:linear-gradient(90deg,#008783,transparent)}
+.leadership-message:first-child .leadership-rule{background:linear-gradient(90deg,#d3a243,transparent)}
+.about-sidebar .message-toggle{width:27px;height:27px;font-size:20px}
+@media(max-width:900px) and (min-width:651px){.about-sidebar .leadership-message summary{grid-template-columns:25% minmax(0,1fr) 23px;gap:6px;padding-right:6px}.about-sidebar .message-toggle{width:23px;height:23px}}
+@media(max-width:650px){.about-sidebar .leadership-message summary{grid-template-columns:28% minmax(0,1fr) 30px;font-size:19px;min-height:115px;gap:14px;padding-right:14px}.leadership-portrait{min-height:115px;max-height:160px}}
 </style></head><body id="top" class="about-page"><a class="skip" href="#main">মূল বিষয়বস্তুতে যান</a>
 <header class="home-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="MATES Foundation"><img src="../assets/mates-foundation-logo.png" width="1672" height="941" alt="MATES Foundation"></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">মেনু <span aria-hidden="true">☰</span></button>
@@ -43,8 +58,8 @@
     </div>
   </section>
   <div class="about-wrap about-content about-layout"><aside class="about-sidebar"><nav class="about-local-nav" aria-label="এই পৃষ্ঠার বিষয়বস্তু"><h2>আমাদের সম্পর্কে</h2><a href="#who-heading">আমরা কারা</a><a href="#mission-vision">আমাদের লক্ষ্য ও স্বপ্ন</a><a href="#values">আমাদের মূল্যবোধ</a><a href="#approach-heading">আমরা যেভাবে কাজ করি</a><a href="#team-heading">আমাদের টিমের কাঠামো</a></nav><section class="leadership-messages" aria-label="নেতৃত্বের বার্তা">
-      <details class="leadership-message" id="president-message"><summary><span>সভাপতির বার্তা</span><span class="message-toggle" aria-hidden="true"></span></summary><div class="message-body"><p>বার্তাটি শীঘ্রই প্রকাশ করা হবে।</p></div></details>
-      <details class="leadership-message" id="general-secretary-message"><summary><span>সাধারণ সম্পাদকের বার্তা</span><span class="message-toggle" aria-hidden="true"></span></summary><div class="message-body"><p>বার্তাটি শীঘ্রই প্রকাশ করা হবে।</p></div></details>
+      <details class="leadership-message" id="president-message"><summary><img class="leadership-portrait" src="../assets/profiles/masrur-ahmed.jpg" alt="ড. মাসরুর আহমেদ"><span class="leadership-label"><span>সভাপতির বার্তা</span><small>ড. মাসরুর আহমেদ</small><span class="leadership-rule" aria-hidden="true"></span></span><span class="message-toggle" aria-hidden="true"></span></summary><div class="message-body"><p>বার্তাটি শীঘ্রই প্রকাশ করা হবে।</p></div></details>
+      <details class="leadership-message" id="general-secretary-message"><summary><span class="leadership-portrait empty-portrait" aria-hidden="true"></span><span class="leadership-label"><span>সাধারণ সম্পাদকের বার্তা</span><span class="leadership-rule" aria-hidden="true"></span></span><span class="message-toggle" aria-hidden="true"></span></summary><div class="message-body"><p>বার্তাটি শীঘ্রই প্রকাশ করা হবে।</p></div></details>
     </section></aside><div class="about-main-column">
     <section class="who-section" aria-labelledby="who-heading">
       <h2 id="who-heading">আমরা কারা</h2>
