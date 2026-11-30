@@ -1,4 +1,5 @@
-.directory-title, .ec-roster { background: #f0f5f3; }
+.directory-title { background: #deeee8; }
+.ec-roster { background: linear-gradient(180deg, #deeee8, #e9f1ed 60%, #e4edf2); }
 .directory-title { padding: clamp(24px,4vw,48px) 16px 16px; }
 .directory-title h1 { color: #123d41; font-family: 'DM Sans','Noto Sans Bengali',sans-serif; font-size: clamp(30px,4vw,54px); line-height: 1.25; }
 .ec-roster { padding: 8px 0 44px; }
@@ -13,9 +14,11 @@
   box-sizing: border-box;
   overflow: hidden;
   border-radius: 16px;
-  background: white;
+  background: #cce9df;
   box-shadow: 0 3px 14px #123d410c;
 }
+.ec-card:nth-child(2) { background: #f4e4c8; }
+.ec-card:nth-child(3) { background: #d8e7f4; }
 .ec-photo { grid-area: 1 / 1 / -1 / 2; background: #e2ebe8 center 34% / cover no-repeat; }
 .ec-card h2, .ec-card p { grid-column: 2; margin: 0; padding-right: 12px; font-family: 'DM Sans','Noto Sans Bengali',sans-serif; }
 .ec-card h2 { grid-row: 3; color: #123d41; font-size: clamp(19px,1.8vw,26px); line-height: 1.28; overflow-wrap: break-word; }
