@@ -11,6 +11,24 @@
 .message-toggle::before{content:'+'}.leadership-message[open] .message-toggle::before{content:'−'}
 .message-body{padding:18px 24px;border-top:1px solid #c5dfd9}
 @media(max-width:600px){.leadership-message summary{padding:14px 12px}.message-body{padding:14px 16px}}
+</style><style>
+.about-layout{display:grid;grid-template-columns:minmax(235px,27%) minmax(0,1fr);gap:32px;align-items:start;padding-top:26px}
+.about-main-column{min-width:0}.about-local-nav{border:1px solid #d3dfe0;border-radius:13px;overflow:hidden;background:white}
+.about-page .about-local-nav h2{background:#062b4e;color:white;font-size:25px;padding:16px 20px;margin:0}
+.about-local-nav a{display:block;padding:14px 17px;margin:0 10px;border-bottom:1px solid #dde6e7;font-weight:600;color:#062b4e;text-decoration:none}
+.about-local-nav a:first-of-type{background:#e0f4ef;border-left:4px solid var(--gold);border-radius:6px;margin-top:9px}
+.about-local-nav a:last-child{border-bottom:0}.about-local-nav a:hover,.about-local-nav a:focus-visible{background:#e0f4ef}
+.about-sidebar .leadership-messages{margin:20px 0;gap:14px}.about-sidebar .leadership-message{border-color:#a9d7d0}
+.about-sidebar .leadership-message:first-child{border-color:#d7b256}
+.about-sidebar .leadership-message summary{padding:20px 14px;font-size:20px;line-height:1.35;min-height:94px;background:linear-gradient(145deg,#f1faf8,#dcefeb)}
+.about-sidebar .leadership-message:first-child summary{background:linear-gradient(145deg,#fffdf5,#faf0d5)}
+.about-sidebar .message-body{padding:14px}.about-sidebar .message-body p{font-size:16px}
+.about-main-column .who-grid{grid-template-columns:1.2fr .8fr;gap:20px}.about-main-column .who-copy{grid-column:1;grid-row:1;border:0;padding:0}.about-main-column .about-photo{grid-column:2;grid-row:1;border-radius:12px}
+.about-main-column .mission-vision article{grid-template-columns:1fr;gap:8px}.about-main-column .mission-vision article>div{border:0;padding:0}
+.about-main-column .mission-vision h2{font-size:30px}.about-main-column .approach-grid,.about-main-column .organisation-grid{gap:12px}
+.about-main-column .approach-grid article{display:block;padding-right:10px}
+@media(max-width:900px){.about-layout{grid-template-columns:minmax(200px,28%) minmax(0,1fr);gap:20px}.about-main-column .who-grid{grid-template-columns:1fr}.about-main-column .about-photo{grid-column:1;grid-row:2}.about-main-column .organisation-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.about-layout{grid-template-columns:1fr;gap:10px}.about-sidebar .leadership-messages{margin:12px 0}.about-sidebar .leadership-message summary{min-height:0}.about-main-column .approach-grid article{padding:0}}
 </style></head><body id="top" class="about-page"><a class="skip" href="#main">Skip to content</a>
 <header class="home-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="MATES Foundation"><img src="assets/mates-foundation-logo.png" width="1672" height="941" alt="MATES Foundation"></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
@@ -24,7 +42,10 @@
       <p>People coming together with a shared commitment to a better society.</p>
     </div>
   </section>
-  <div class="about-wrap about-content">
+  <div class="about-wrap about-content about-layout"><aside class="about-sidebar"><nav class="about-local-nav" aria-label="On this page"><h2>About</h2><a href="#who-heading">Who we are</a><a href="#mission-vision">Our mission and vision</a><a href="#values">Our values</a><a href="#approach-heading">How we work</a><a href="#team-heading">Our team structure</a></nav><section class="leadership-messages" aria-label="Leadership messages">
+      <details class="leadership-message" id="president-message"><summary><span>Message from the President</span><span class="message-toggle" aria-hidden="true"></span></summary><div class="message-body"><p>The message will be published once it is available.</p></div></details>
+      <details class="leadership-message" id="general-secretary-message"><summary><span>Message from the General Secretary</span><span class="message-toggle" aria-hidden="true"></span></summary><div class="message-body"><p>The message will be published once it is available.</p></div></details>
+    </section></aside><div class="about-main-column">
     <section class="who-section" aria-labelledby="who-heading">
       <h2 id="who-heading">Who we are</h2>
       <div class="who-grid">
@@ -32,11 +53,8 @@
         <div class="who-copy"><p>MATES Foundation brings together people who want to contribute their time, knowledge and practical skills to support others. Our work is guided by care for people, respect for dignity and a belief in the value of shared effort.</p><p>We aim to connect willing people with community needs through education, support and opportunities to learn and grow.</p></div>
       </div>
     </section>
-    <section class="leadership-messages" aria-label="Leadership messages">
-      <details class="leadership-message" id="president-message"><summary><span>Message from the President</span><span class="message-toggle" aria-hidden="true"></span></summary><div class="message-body"><p>The message will be published once it is available.</p></div></details>
-      <details class="leadership-message" id="general-secretary-message"><summary><span>Message from the General Secretary</span><span class="message-toggle" aria-hidden="true"></span></summary><div class="message-body"><p>The message will be published once it is available.</p></div></details>
-    </section>
-    <section class="mission-vision" aria-label="Our mission / Our vision">
+    
+    <section class="mission-vision" id="mission-vision" aria-label="Our mission / Our vision">
       <article><span class="about-symbol mission-symbol" aria-hidden="true"></span><div><h2>Our mission</h2><p>Bring people together to support learning, respond thoughtfully to community needs and help create opportunities.</p></div></article>
       <article><span class="about-symbol vision-symbol" aria-hidden="true"></span><div><h2>Our vision</h2><p>A society where people feel supported, learning is encouraged and everyone has the chance to move forward.</p></div></article>
     </section>
@@ -44,7 +62,7 @@
     <section class="approach-section" aria-labelledby="approach-heading"><h2 id="approach-heading">How we work</h2><div class="approach-grid"><article><span class="about-symbol step-0" aria-hidden="true"></span><div><h3>Listen to the need</h3><p>Understand what matters to people and communities.</p></div></article><article><span class="about-symbol step-1" aria-hidden="true"></span><div><h3>Work together</h3><p>Bring time, skills and resources into a shared effort.</p></div></article><article><span class="about-symbol step-2" aria-hidden="true"></span><div><h3>Act with care</h3><p>Plan practical support and communicate clearly.</p></div></article></div></section>
     <section class="organisation-section" aria-labelledby="team-heading"><h2 id="team-heading">How our team is organised</h2><div class="organisation-grid"><article><span class="about-symbol group-symbol" aria-hidden="true"></span><h3>Executive Committee</h3><p>Provides overall direction and oversight for the organisation.</p></article><article><span class="about-symbol group-symbol" aria-hidden="true"></span><h3>Board of Executives</h3><p>Supports planning, coordination and implementation of our work.</p></article><article><span class="about-symbol group-symbol" aria-hidden="true"></span><h3>Board of Coordinators</h3><p>Helps organise activities and maintain smooth coordination across our initiatives.</p></article></div><p class="profile-note">Names and photographs will be added as team profiles are confirmed.</p><div class="about-links"><a href="team.html">Meet our team <span aria-hidden="true">→</span></a><a href="initiatives.html">Explore our initiatives <span aria-hidden="true">→</span></a></div></section>
     <aside class="clarity-panel"><span class="about-symbol clarity-symbol" aria-hidden="true"></span><div><h2>Building with clarity</h2><p>Confirmed program details, participation arrangements and official contact channels will be shared as they become available.</p></div></aside>
-  </div>
+  </div></div>
 </main>
 <footer class="about-footer"><div class="about-wrap"><a class="brand" href="index.html" aria-label="MATES Foundation"><img src="assets/mates-foundation-logo.png" width="1672" height="941" alt="MATES Foundation"></a><nav aria-label="About"><a href="about.html">About</a><a href="team.html">Team</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div></footer>
 </body></html>
