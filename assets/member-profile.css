@@ -1,0 +1,8 @@
+.profile {background:#eef5f1;padding:clamp(22px,4vw,56px) max(5vw,calc((100% - 1120px)/2));color:#153b40}
+.profile .back {display:inline-block;margin-bottom:24px;color:#165d57;text-decoration:underline}
+.profile article {display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.45fr);gap:clamp(24px,5vw,70px);align-items:start}
+.portrait-space {aspect-ratio:4/5;background:#d3e5dc;border-radius:18px;border:1px solid #c4d9cf}
+.bio h1 {font-size:clamp(36px,5vw,62px);line-height:1.2;margin:.2em 0}
+.bio .role {font-weight:700;color:#19665c}.bio p {font-size:18px;line-height:1.7;margin-bottom:1em}
+.bio .intro {font-size:clamp(22px,2.2vw,29px);color:#14594e;border-left:3px solid #b38a42;padding-left:16px;margin:24px 0}.bio h2 {margin:1em 0 .35em}
+@media(max-width:700px){.profile article{display:flex;flex-direction:column}.portrait-space{width:100%;height:190px}}
