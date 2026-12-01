@@ -36,3 +36,8 @@
   .ec-row:first-child .ec-card { min-height: 110px; grid-template-columns: 94px minmax(0,1fr); }
   .ec-row { gap: 12px; margin-bottom: 12px; }
 }
+
+/* Keep the President portrait square, independent of the card height. */
+.ec-row:first-child .ec-card { grid-template-columns: clamp(110px,12vw,142px) minmax(0,1fr); min-height:142px; }
+.ec-row:first-child .ec-photo { align-self:center; width:100%; height:auto; aspect-ratio:1 / 1; background-size:contain; background-position:center; background-color:#d5d5d5; }
+@media(max-width:640px){.ec-row:first-child .ec-card{grid-template-columns:110px minmax(0,1fr);min-height:110px;}}
