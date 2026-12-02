@@ -94,7 +94,7 @@ def stage():
     ET.register_namespace("xhtml",XHTML)
     sitemap = ET.Element(f"{{{NS}}}urlset")
     for p in pages:
-        if p.name == "404.html":
+        if p.name in ("404.html", "admin.html"):
             continue
         rel = p.relative_to(OUT).as_posix()
         en = rel.removeprefix("bn/")
