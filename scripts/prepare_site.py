@@ -106,6 +106,21 @@ def stage():
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(OUT/"sitemap.xml",encoding="utf-8",xml_declaration=True)
     (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+DOMAIN+"sitemap.xml\n",encoding="utf-8")
+    # Clean administrator entry points; preserve existing authenticated page.
+    for folder, destination, label, lang in (
+        ("admin", "../admin.html", "Continue to administrator login", "en"),
+        ("bn/admin", "../admin.html", "প্রশাসক লগইন পাতায় যান", "bn-BD"),
+    ):
+        route = OUT / folder
+        route.mkdir(parents=True, exist_ok=True)
+        (route / "index.html").write_text(
+            f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex,nofollow">'
+            f'<meta http-equiv="refresh" content="0;url={destination}">'
+            f'<title>{label} | MATES Foundation</title></head>'
+            f'<body><p><a href="{destination}">{label}</a></p></body></html>',
+            encoding="utf-8")
     print(f"Staged {len(pages)} HTML pages and {len(variants)} optimized images.")
 
 class Page(HTMLParser):
