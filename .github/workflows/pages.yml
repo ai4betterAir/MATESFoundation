@@ -18,21 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image processing dependency
+        run: python -m pip install Pillow==11.3.0
+      - name: Optimise and validate staged website
+        run: python scripts/prepare_site.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Stage public website files
-        run: |
-          mkdir _site
-          cp *.html robots.txt sitemap.xml .nojekyll _site/
-          cp -R assets _site/assets
-          cp -R bn _site/bn
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-
-

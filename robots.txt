@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ai4betterair.github.io/MATESFoundation/sitemap.xml
+Sitemap: https://mates.foundation/sitemap.xml
