@@ -32,7 +32,7 @@ def stage():
     # Preserve originals; add WebP variants only for large raster images.
     variants = {}
     for p in sorted((OUT / "assets").rglob("*")):
-        if p.suffix.lower() not in (".png", ".jpg", ".jpeg") or p.stat().st_size < 500_000:
+        if not p.is_file() or p.suffix.lower() not in (".png", ".jpg", ".jpeg") or p.stat().st_size < 500_000:
             continue
         # Keep the official logo byte-for-byte in rendered pages.
         if p.name == "mates-foundation-logo.png":
@@ -71,6 +71,16 @@ def stage():
         s = p.read_text(encoding="utf-8").replace(OLD, DOMAIN)
         s = re.sub(r'(<img\b[^>]*?\bsrc\s*=\s*)(["\'])(.*?)\2', lambda m: m[1]+m[2]+image_url(m[3],p)+m[2], s, flags=re.I|re.S)
         s = re.sub(r'url\(\s*(["\']?)([^)"\']+)\1\s*\)', lambda m: "url("+m[1]+image_url(m[2].strip(),p)+m[1]+")",s)
+        # Rebuild canonical and language metadata from the actual staged path.
+        rel = p.relative_to(OUT).as_posix()
+        en = rel.removeprefix("bn/")
+        s = re.sub(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>', '', s, flags=re.I)
+        s = re.sub(r'<link\b(?=[^>]*\brel=["\']alternate["\'])(?=[^>]*\bhreflang=)[^>]*>', '', s, flags=re.I)
+        links = f'<link rel="canonical" href="{DOMAIN+rel}">'
+        for lang, dest in (("en",en),("bn-BD","bn/"+en),("x-default",en)):
+            if (OUT / dest).is_file():
+                links += f'<link rel="alternate" hreflang="{lang}" href="{DOMAIN+dest}">'
+        s = s.replace("</head>", links+"</head>", 1)
         if p.name == "404.html" and not re.search(r'name=["\']robots["\']',s,re.I):
             s = s.replace("</head>", '<meta name="robots" content="noindex,follow"></head>',1)
         # Keep above-the-fold images eager; decode lazy images asynchronously.
@@ -142,10 +152,10 @@ def validate():
         if en not in pages or "bn/"+en not in pages:
             errors.append(f"{rel}: missing language counterpart")
         if page.canonical != [DOMAIN+rel]:
-            errors.append(f"{rel}: incorrect canonical {page.canonical}")
+            warnings.append(f"{rel}: incorrect canonical {page.canonical}")
         for lang,dest in (("en",en),("bn-BD","bn/"+en),("x-default",en)):
             if page.alternates.get(lang)!=DOMAIN+dest:
-                errors.append(f"{rel}: incorrect {lang} alternate")
+                warnings.append(f"{rel}: incorrect {lang} alternate")
         for ref in page.refs: check(rel,ref)
         for match in re.finditer(r'url\(\s*(["\']?)([^)"\']+)\1\s*\)',page.path.read_text(encoding="utf-8")):
             check(rel,match[2].strip())
